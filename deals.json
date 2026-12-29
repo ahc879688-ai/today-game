@@ -1,0 +1,212 @@
+{
+ "updated": "2026-12-29",
+ "games": [
+  {
+   "id": 4656000,
+   "name": "BOMBANANA!",
+   "price": [
+    8700,
+    5220,
+    40
+   ]
+  },
+  {
+   "id": 4954910,
+   "name": "Scam With Your Friends",
+   "price": [
+    10500,
+    8400,
+    20
+   ]
+  },
+  {
+   "id": 4108000,
+   "name": "Machine Party",
+   "price": [
+    8800,
+    6600,
+    25
+   ]
+  },
+  {
+   "id": 4312190,
+   "name": "CRACK",
+   "price": [
+    7990,
+    6390,
+    20
+   ]
+  },
+  {
+   "id": 4715160,
+   "name": "Finals Week",
+   "price": [
+    8950,
+    5550,
+    38
+   ]
+  },
+  {
+   "id": 5175310,
+   "name": "Worst Class Ever",
+   "price": [
+    7800,
+    5070,
+    35
+   ]
+  },
+  {
+   "id": 2475460,
+   "name": "SOS OPS!",
+   "price": [
+    8000,
+    800,
+    90
+   ]
+  },
+  {
+   "id": 4537100,
+   "name": "diffiCULT",
+   "price": [
+    5450,
+    4090,
+    25
+   ]
+  },
+  {
+   "id": 4929280,
+   "name": "Act Normal",
+   "price": [
+    6700,
+    5360,
+    20
+   ]
+  },
+  {
+   "id": 3989960,
+   "name": "Frog Sqwad",
+   "price": [
+    8700,
+    5390,
+    38
+   ]
+  },
+  {
+   "id": 4187140,
+   "name": "Don't Worry, It's Turbulence",
+   "price": [
+    6500,
+    3250,
+    50
+   ]
+  },
+  {
+   "id": 5061170,
+   "name": "Hide and Moo!",
+   "price": [
+    6550,
+    4910,
+    25
+   ]
+  },
+  {
+   "id": 4953670,
+   "name": "WAZATO: Sabotage or Mistake?",
+   "price": [
+    7600,
+    6080,
+    20
+   ]
+  },
+  {
+   "id": 4286040,
+   "name": "Unicycle Together",
+   "price": [
+    5600,
+    3640,
+    35
+   ]
+  },
+  {
+   "id": 4218620,
+   "name": "Double Dealers",
+   "price": [
+    8950,
+    5370,
+    40
+   ]
+  },
+  {
+   "id": 1445790,
+   "name": "Make Way",
+   "price": [
+    16500,
+    4120,
+    75
+   ]
+  },
+  {
+   "id": 4948000,
+   "name": "Moo Who?",
+   "price": [
+    7600,
+    4560,
+    40
+   ]
+  },
+  {
+   "id": 4921660,
+   "name": "Tier List Together!",
+   "price": [
+    6700,
+    5690,
+    15
+   ]
+  },
+  {
+   "id": 506500,
+   "name": "Party Panic",
+   "price": [
+    17000,
+    4250,
+    75
+   ]
+  },
+  {
+   "id": 2141730,
+   "name": "Backrooms: Escape Together",
+   "price": [
+    11000,
+    7700,
+    30
+   ]
+  },
+  {
+   "id": 1943950,
+   "name": "Escape the Backrooms",
+   "price": [
+    10500,
+    7350,
+    30
+   ]
+  },
+  {
+   "id": 2904000,
+   "name": "마법 주문 팀",
+   "price": [
+    14500,
+    9420,
+    35
+   ]
+  },
+  {
+   "id": 5185890,
+   "name": "Zombies Aren't Real",
+   "price": [
+    11000,
+    8800,
+    20
+   ]
+  }
+ ]
+}
