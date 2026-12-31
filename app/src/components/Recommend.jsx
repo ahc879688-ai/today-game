@@ -35,6 +35,17 @@ function People({ people, onChange }) {
   );
 }
 
+/** 색이 무슨 뜻인지와 몇 개씩 있는지 */
+function Legend({ rows }) {
+  const count = (...list) => rows.filter((r) => list.includes(r.status)).length;
+  const items = [['ok', '✓', '인원 확인됨', count('ok')], ['unknown', '?', '확인 안 됨', count('unknown', 'likely', 'mod')], ['over', '✕', '안 될 수 있음', count('over')]];
+  return (
+    <ul className="legend" aria-label="인원 표시">
+      {items.filter(([, , , n]) => n > 0).map(([status, icon, text, n]) => <li key={status} className={status}><i aria-hidden="true">{icon}</i>{text} {n}개</li>)}
+    </ul>
+  );
+}
+
 function intro({ index, page, rows, people, tasted }) {
   if (!rows.length) return `${people}명이 할 게임이 여기엔 없어요. 보기 종류나 인원을 바꿔보세요.`;
   if (page.restarted) return '조건에 맞는 게임을 모두 보여줬어요. 처음부터 다시 보여줄게요.';
@@ -87,6 +98,7 @@ export default function Recommend({ people, onPeople, mode, onMode, result, tast
             </p>
             {index === 0 && stale && <p className="notice">목록을 새로 받지 못했어요. 마지막으로 받은 목록으로 추천해요.</p>}
             {index === 0 && hiddenAdult > 0 && <p className="notice">성인용 게임 {hiddenAdult}개를 숨겼어요. 모두 성인 인증을 하면 보여요. 성인 인증은 아직 준비 중이에요.</p>}
+            {index === 0 && <Legend rows={rows} />}
             <ul className="cards">{page.rows.map(card)}</ul>
           </Bot>
         );

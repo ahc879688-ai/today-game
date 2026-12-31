@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { fitsPeople, priceNow } from '../../shared/recommend.js';
+import { priceNow } from '../../shared/recommend.js';
 import * as V from '../../shared/votes.js';
-import { playersText, won } from '../format.js';
+import { won } from '../format.js';
 import Bot from './Bot.jsx';
 import GameImage from './GameImage.jsx';
+import Players from './Players.jsx';
 
 const priceText = (game) => {
   const price = priceNow(game);
@@ -49,7 +50,7 @@ function CodeInput({ onCode }) {
   );
 }
 
-function Ballot({ games, name, onDone, onCancel }) {
+function Ballot({ games, people, name, onDone, onCancel }) {
   const seconds = V.voteSeconds(games.length);
   const [order] = useState(() => {
     const list = games.map((_, i) => i);
@@ -91,10 +92,11 @@ function Ballot({ games, name, onDone, onCancel }) {
       <div className="ballot-top"><b>{step + 1} / {games.length}</b><span className="clock" role="timer">{Math.ceil(left)}초</span></div>
       <div className="bar"><i style={{ width: `${(left / seconds) * 100}%` }} /></div>
       <div className="card" key={game.id}>
+        <Players game={game} people={people} />
         <GameImage game={game} />
         <div className="in" aria-live="polite">
           <h3>{game.name}</h3>
-          <div className="meta">{[priceText(game), game.genre, playersText(game)].filter(Boolean).join(' · ')}</div>
+          <div className="meta">{[priceText(game), game.genre].filter(Boolean).join(' · ')}</div>
           <p>{game.desc}</p>
         </div>
       </div>
@@ -121,7 +123,7 @@ function Ballot({ games, name, onDone, onCancel }) {
   );
 }
 
-function Result({ winner, rows, rerolled, missing, onReroll, onBack, onReset }) {
+function Result({ people, winner, rows, rerolled, missing, onReroll, onBack, onReset }) {
   const others = rows.filter((r) => !r.out).length;
   return (
     <>
@@ -129,7 +131,7 @@ function Result({ winner, rows, rerolled, missing, onReroll, onBack, onReset }) 
         {winner ? <p className="big">오늘은 이거예요: {winner.game.name}</p> : <p className="big">남은 게임이 없어요</p>}
         {winner ? (
           <>
-            <div className="card solo"><GameImage key={winner.game.id} game={winner.game} /></div>
+            <div className="card solo"><Players game={winner.game} people={people} /><GameImage key={winner.game.id} game={winner.game} /></div>
             <p>
               하자 {winner.yes}표, 싫어 {winner.no}표.
               {winner.saved && ' 모든 후보가 거부권을 받아서, 가장 적게 받은 게임 중에서 골랐어요.'}
@@ -240,8 +242,9 @@ export default function Vote({ games, room, onRoom, onCode, notice, onReset, onF
             <ul className="cards tiny">
               {games.map((g) => (
                 <li className="card" key={g.id}>
+                  <Players game={g} people={people} />
                   <GameImage game={g} />
-                  <div className="in"><b>{g.name}</b><span className="meta">{fitsPeople(g, people) ? priceText(g) : `${people}명은 안 돼요`}</span></div>
+                  <div className="in"><b>{g.name}</b><span className="meta">{priceText(g)}</span></div>
                 </li>
               ))}
             </ul>
@@ -266,7 +269,7 @@ export default function Vote({ games, room, onRoom, onCode, notice, onReset, onF
         </>
       )}
 
-      {stage === 'ballot' && <Ballot games={games} name={V.cleanNick(nick)} onDone={finished} onCancel={() => setStage(fromHost ? 'host' : 'home')} />}
+      {stage === 'ballot' && <Ballot games={games} people={people} name={V.cleanNick(nick)} onDone={finished} onCancel={() => setStage(fromHost ? 'host' : 'home')} />}
 
       {stage === 'done' && (
         <Bot>
@@ -327,7 +330,7 @@ export default function Vote({ games, room, onRoom, onCode, notice, onReset, onF
       )}
 
       {stage === 'result' && (
-        <Result {...result} missing={missing} onReroll={() => decide(result.winner.index)} onBack={() => { setMessage(''); setStage('host'); }} onReset={onReset} />
+        <Result {...result} people={people} missing={missing} onReroll={() => decide(result.winner.index)} onBack={() => { setMessage(''); setStage('host'); }} onReset={onReset} />
       )}
     </div>
   );
