@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fitsPeople, matchTaste, needsMod, pageOf, playersUnconfirmed, popularTags, priceNow, recommend } from '../shared/recommend.js';
+import { fitsPeople, matchTaste, needsMod, pageOf, playersStatus, playersUnconfirmed, popularTags, priceNow, quality, recommend } from '../shared/recommend.js';
 
 const [공포, 협동, 코미디, PvP, 생존] = [1, 2, 3, 4, 5];
 const game = (id, over = {}) => ({ id, name: id, minPlayers: 1, maxPlayers: 8, tags: [], free: false, ...over });
@@ -35,6 +35,34 @@ test('인원: 모드로 되는 게임과 확인 안 된 게임은 빼지 않는�
   const guess = game('x', { maxPlayers: 4, playersSource: 'estimated' });
   assert.deepEqual([fitsPeople(guess, 6), playersUnconfirmed(guess)], [true, true]);
   assert.equal(fitsPeople(game('y', { maxPlayers: 4, playersSource: 'checked' }), 6), false);
+});
+
+test('인원 상태: 확인된 것, 모르는 것, 못 할 것 같은 것을 나눈다', () => {
+  const of = (over, people) => playersStatus(game('x', over), people);
+  assert.equal(of({ maxPlayers: 8, playersSource: 'searched' }, 6), 'ok');
+  assert.equal(of({ maxPlayers: 5, splitModes: [10], playersSource: 'checked' }, 10), 'ok');
+  assert.equal(of({ maxPlayers: 8, playersSource: 'estimated' }, 6), 'likely');
+  assert.equal(of({ maxPlayers: 4, playersSource: 'estimated' }, 6), 'over');
+  assert.equal(of({ maxPlayers: null, playersSource: 'unknown' }, 6), 'unknown');
+  assert.equal(of({ maxPlayers: 4, playersSource: 'checked' }, 6), 'no');
+  assert.equal(playersStatus(game('1966720', { maxPlayers: 4, playersSource: 'checked' }), 6), 'mod');
+});
+
+test('순서: 취향이 같으면 인원이 확인된 게임 먼저, 못 할 것 같은 게임은 취향이 맞아도 맨 뒤. 빼지는 않는다', () => {
+  const games = [
+    game('초과', { tags: [공포, 협동], maxPlayers: 3, playersSource: 'estimated', free: true }),
+    game('모름', { tags: [공포, 협동], maxPlayers: null, playersSource: 'unknown', free: true }),
+    game('확인', { tags: [공포], playersSource: 'checked' }),
+    game('취향아님', { playersSource: 'checked', free: true }),
+  ];
+  for (let seed = 0; seed < 20; seed += 1) assert.deepEqual(ids({ games, friends: friends([공포, 협동], [], [], []), seed }), ['확인', '모름', '취향아님', '초과']);
+});
+
+test('평가: 평이 나쁜 게임은 뒤로, 평가가 적으면 믿지 않는다', () => {
+  const review = (count, percent) => ({ review: { count, percent } });
+  assert.deepEqual([review(5000, 95), review(5, 100), review(5000, 60), review(5000, 40), {}, { nonSteam: true }].map((o) => quality(game('x', o))), [0, 1, 1, 2, 1, 0]);
+  const games = [game('나쁨', { tags: [공포, 협동], free: true, ...review(5000, 30) }), game('모름', { tags: [공포] }), game('좋음', { tags: [공포], ...review(5000, 95) })];
+  for (let seed = 0; seed < 20; seed += 1) assert.deepEqual(ids({ games, friends: friends([공포, 협동], []), seed }), ['좋음', '모름', '나쁨']);
 });
 
 test('취향이 같으면 돈이 덜 드는 게임, 그다음 안 본 게임, 최근 게임은 뒤로', () => {
@@ -79,4 +107,6 @@ test('다섯 개씩, 다 보면 처음부터', () => {
 test('많이 붙은 태그는 지금 인원이 할 수 있는 게임만 센다', () => {
   const games = [game('a', { tags: [1, 2] }), game('b', { tags: [2] }), game('c', { tags: [3, 3, 3], maxPlayers: 2 })];
   assert.deepEqual(popularTags(games, 4), [2, 1]);
+  // 3859 멀티플레이어: 가장 많이 붙어도 뒤로 간다
+  assert.deepEqual(popularTags([game('a', { tags: [3859, 1] }), game('b', { tags: [3859] })], 4), [1, 3859]);
 });

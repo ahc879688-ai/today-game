@@ -2,6 +2,7 @@
 // 화면이나 저장소에 기대지 않는 순수 함수만 둔다.
 
 import { MOD_FROM } from './mods.js';
+import { PLAIN_TAGS } from './tags.js';
 
 export const MIN_PEOPLE = 2;
 export const MAX_PEOPLE = 20;
@@ -20,6 +21,32 @@ export function fitsPeople(game, people) {
   if (game.splitModes?.includes(people)) return true;
   if (people < (game.minPlayers ?? 1)) return false;
   return playersUnconfirmed(game) || needsMod(game, people) || people <= game.maxPlayers;
+}
+
+/**
+ * 이 인원이 할 수 있는지에 대해 아는 것. 카드의 인원 띠와 추천 순서가 함께 쓴다.
+ * ok 확인됨 / mod 모드가 있어야 됨 / likely 스팀 글로는 되지만 확인 안 됨 / unknown 모름 / over 스팀 글의 인원보다 많음 / no 안 됨
+ */
+export function playersStatus(game, people) {
+  if (!fitsPeople(game, people)) return 'no';
+  if (game.splitModes?.includes(people)) return 'ok';
+  if (needsMod(game, people)) return 'mod';
+  if (game.maxPlayers == null) return 'unknown';
+  if (game.playersSource === 'estimated') return people <= game.maxPlayers ? 'likely' : 'over';
+  return 'ok';
+}
+
+/**
+ * 스팀 한국어 평가로 본 등급. 0 좋음, 1 보통이거나 모름, 2 나쁨.
+ * 평가가 적으면 긍정 비율을 50% 쪽으로 당겨서, 5명 중 5명이 좋다고 한 게임이 앞서지 않게 한다.
+ * 스팀 밖 게임은 스팀 평가가 없지만 널리 알려진 것만 직접 골라 넣은 목록이라 좋음으로 본다.
+ */
+export function quality(game) {
+  if (game.nonSteam) return 0;
+  if (!game.review?.count) return 1;
+  const rate = game.review.percent / 100;
+  const score = rate - (rate - 0.5) * 2 ** -Math.log10(game.review.count + 1);
+  return score >= 0.75 ? 0 : score >= 0.55 ? 1 : 2;
 }
 
 /**
@@ -110,6 +137,8 @@ export function recommend({ games, friends, mode = 'mix', seen = [], recent = []
     }
     rows.push({
       game,
+      status: playersStatus(game, people),
+      quality: quality(game),
       ...matchTaste(game, friends),
       ...owners,
       isSeen: seenIds.has(game.id) ? 1 : 0,
@@ -117,11 +146,19 @@ export function recommend({ games, friends, mode = 'mix', seen = [], recent = []
       shuffle: shuffleKey(seed, game.id),
     });
   }
+  // 못 할 것 같은 게임은 맨 뒤. 그다음 취향, 인원이 확인됐는지, 평이 나쁜지, 맞는 태그 수, 돈, 평가 순서로 본다.
+  const over = (row) => Number(row.status === 'over');
+  const unsure = (row) => Number(row.status !== 'ok');
+  const bad = (row) => Number(row.quality === 2);
   rows.sort(
     (a, b) =>
+      over(a) - over(b) ||
       b.matched - a.matched ||
+      unsure(a) - unsure(b) ||
+      bad(a) - bad(b) ||
       b.total - a.total ||
       a.toBuy - b.toBuy ||
+      a.quality - b.quality ||
       a.isSeen - b.isSeen ||
       a.isRecent - b.isRecent ||
       a.shuffle - b.shuffle,
@@ -136,12 +173,12 @@ export function pageOf(rows, index) {
   return { rows: rows.slice(at, at + PAGE_SIZE), start: at, restarted: index > 0 && index % pages === 0 };
 }
 
-/** 이 인원이 할 수 있는 게임에 많이 붙은 태그부터 */
+/** 이 인원이 할 수 있는 게임에 많이 붙은 태그부터. 취향을 고르는 데 도움이 안 되는 태그는 뒤로 */
 export function popularTags(games, people) {
   const counts = new Map();
   for (const game of games) {
     if (game.adult || !fitsPeople(game, people)) continue;
     for (const tag of game.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
   }
-  return [...counts].sort((a, b) => b[1] - a[1]).map(([tag]) => tag);
+  return [...counts].sort((a, b) => PLAIN_TAGS.has(a[0]) - PLAIN_TAGS.has(b[0]) || b[1] - a[1]).map(([tag]) => tag);
 }

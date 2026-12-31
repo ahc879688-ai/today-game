@@ -1,6 +1,7 @@
-import { needsMod, playersUnconfirmed, priceNow } from '../../shared/recommend.js';
-import { day, playersText, won } from '../format.js';
+import { priceNow } from '../../shared/recommend.js';
+import { day, reviewText, won } from '../format.js';
 import GameImage from './GameImage.jsx';
+import Players from './Players.jsx';
 
 export function PriceTag({ game, now }) {
   const price = priceNow(game, now);
@@ -21,16 +22,15 @@ export default function GameCard({ row, people, friendName, owns, onOwn, picked,
   const askOwner = game.nonSteam && !game.free; // 스팀 밖 유료 게임은 직접 체크한다
   return (
     <li className="card">
+      <Players game={game} people={people} />
       <GameImage key={game.id} game={game} />
       <div className="in">
         <div className="tags">
           <PriceTag game={game} now={now} />
           {row.have > 0 && <span className="tag ok">보유 {row.have}/{people}</span>}
-          {needsMod(game, people) && <span className="tag warn">{people}명은 모드 필요</span>}
-          {playersUnconfirmed(game) && <span className="tag warn">인원 확인 안 됨</span>}
         </div>
         <h3>{game.name}</h3>
-        <div className="meta">{[game.genre, playersText(game)].filter(Boolean).join(' · ')}</div>
+        <div className="meta">{[game.genre, reviewText(game)].filter(Boolean).join(' · ')}</div>
         {game.desc && <p>{game.desc}</p>}
         {row.matched > 0 && (
           <p className="why">
