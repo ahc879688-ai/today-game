@@ -1,12 +1,13 @@
 // 게임 목록 수집. 매일 한 번 예약 작업이 돌린다. (design.md 3.2 ~ 3.4)
 //   1. 스팀 태그 목록을 새로 받아 tags.json을 만든다
 //   2. 목록에 있는 게임의 가격을 모두 새로 받는다
-//   3. 태그나 할인 끝나는 시각이 없는 게임의 정보를 채운다
-//   4. 새 멀티플레이 게임을 어제 멈춘 곳부터 이어서 모은다
+//   3. 스팀 평가를 아직 안 받은 게임의 평가를 받는다
+//   4. 태그나 할인 끝나는 시각이 없는 게임의 정보를 채운다
+//   5. 새 멀티플레이 게임을 어제 멈춘 곳부터 이어서 모은다
 // 스팀이 막거나 응답하지 않으면 거기서 멈추고, 받은 데까지만 저장한다. 가격을 하나도 못 받으면 파일을 건드리지 않는다.
 // 실행: npm run collect        하루에 정보를 채울 게임 수: COLLECT_LIMIT=200, 그중 새 게임: COLLECT_NEW=30
 import { readFile, rename, writeFile } from 'node:fs/promises';
-import { estimateMaxPlayers, multiplayerOf, ogImage, pageSaleEnd, pageTags, plain, priceFrom, searchAppIds, shorten } from './steam.mjs';
+import { estimateMaxPlayers, multiplayerOf, ogImage, pageReview, pageSaleEnd, pageTags, plain, priceFrom, searchAppIds, shorten } from './steam.mjs';
 
 const STORE = 'https://store.steampowered.com';
 const CDN = 'https://cdn.cloudflare.steamstatic.com/steam/apps/';
@@ -125,6 +126,7 @@ async function fetchGame(id, config, checked) {
     desc: shorten(plain(data.short_description), 120),
     max,
     multiplayer,
+    review: pageReview(html),
     tags: tags.filter((t) => !config.software.includes(t)),
     adult: tags.some((t) => config.adult.includes(t)) || Number.parseInt(data.required_age, 10) >= 18,
     free: Boolean(data.is_free),
@@ -143,7 +145,7 @@ function merge(game, info) {
     game.maxPlayers = info.max;
     game.playersSource = info.max ? 'estimated' : 'unknown';
   }
-  Object.assign(game, { multiplayer: info.multiplayer, tags: info.tags, tagsSource: 'steam', adult: info.adult, infoAt: today });
+  Object.assign(game, { multiplayer: info.multiplayer, review: info.review, tags: info.tags, tagsSource: 'steam', adult: info.adult, infoAt: today });
   // 초대제처럼 스팀에 가격 정보가 없는 게임은 직접 적어둔 무료 여부를 그대로 둔다
   if (info.sold) {
     game.free = info.free;
@@ -152,6 +154,16 @@ function merge(game, info) {
   }
   if (info.image) game.image = info.image;
   return game;
+}
+
+/** 평가를 받은 적이 없는 게임만 상점 페이지에서 읽는다. 그 뒤로는 정보를 새로 받을 때 같이 바뀐다. */
+async function fillReviews(games) {
+  const missing = games.filter((g) => !g.nonSteam && g.infoAt && g.review === undefined);
+  for (const game of missing) {
+    const [html] = await Promise.all([get(`${STORE}/app/${game.id}/?cc=kr&l=koreana`, 'text'), wait(PAUSE)]);
+    game.review = pageReview(html);
+  }
+  console.log(`평가 ${missing.length}개`);
 }
 
 /** 인터넷에서 검색해 확인한 인원(data/players.json)을 넣는다. 스팀에는 최대 인원 칸이 없다. */
@@ -201,7 +213,8 @@ async function main() {
   const config = await readJson(file('data/tag-config.json'));
   const list = await readJson(GAMES);
   const state = await readJson(STATE, { next: {}, pending: [], skipped: {} });
-  const games = list.games;
+  for (const id of config.notGames) state.skipped[id] = '게임 아님';
+  const games = list.games.filter((g) => !config.notGames.includes(g.id));
   const known = new Map(games.map((g) => [g.id, g]));
   let left = LIMIT;
 
@@ -227,6 +240,7 @@ async function main() {
   };
 
   try {
+    await fillReviews(games);
     const old = new Date(Date.now() - REFRESH_DAYS * 86400e3).toISOString().slice(0, 10);
     const needs = games
       .filter((g) => !g.nonSteam && (!g.infoAt || (g.price?.sale && !g.price.saleEnd && g.infoAt < today) || g.infoAt < old))

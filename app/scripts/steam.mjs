@@ -29,6 +29,12 @@ export function pageTags(html) {
   }
 }
 
+/** 한국어로 쓴 평가의 수와 긍정 비율. 평가가 적어 비율이 없으면 null */
+export function pageReview(html) {
+  const found = /(?:사용자의 언어로 작성된 평가|이 게임에 대한 사용자 평가)\s*([\d,]+)개 중 (\d+)%가 긍정적/.exec(html);
+  return found && { count: Number(found[1].replace(/,/g, '')), percent: Number(found[2]) };
+}
+
 /** 할인이 끝나는 시각. 남은 시간 표시(초 단위)나 "종료일: 2027년 1월 4일" 글에서 읽는다. */
 export function pageSaleEnd(html) {
   const timer = /InitDailyDealTimer\([^,]+,\s*(\d{10})/.exec(html);
