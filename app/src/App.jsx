@@ -208,7 +208,6 @@ function Main({ data }) {
               tags={tags}
               tagName={tagName}
               popular={popular}
-              people={people}
               folded={table.folded}
               onFold={(folded) => setTable((t) => ({ ...t, folded }))}
             />
