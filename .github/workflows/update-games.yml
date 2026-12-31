@@ -1,0 +1,28 @@
+name: 게임 목록 모으기
+on:
+  schedule:
+    - cron: '47 18 * * *' # 매일 새벽 3시 47분(한국)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-games
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/collect.mjs
+        working-directory: app
+      - name: 바뀐 목록 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/public/games.json app/public/tags.json app/data/collect-state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "게임 목록 갱신"
+          git pull --rebase
+          git push

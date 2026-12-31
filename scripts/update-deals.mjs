@@ -9,7 +9,7 @@ const num=s=>{const d=(s||'').replace(/[^\d]/g,'');return d?Number(d):null};
 export const parseRows=html=>html.split(/<a\s/).slice(1).flatMap(a=>{
  const id=/data-ds-appid="(\d+)"/.exec(a)?.[1],name=/<span class="title">([\s\S]*?)<\/span>/.exec(a)?.[1];
  if(!id||!name)return[];
- const pct=num(/class="discount_pct">([^<]*)</.exec(a)?.[1]),orig=num(/class="discount_original_price">([^<]*)</.exec(a)?.[1]),sale=num(/class="discount_final_price[^"]*">([^<]*)</.exec(a)?.[1]);
+ const pct=num(/class="discount_pct"[^>]*>([^<]*)</.exec(a)?.[1]),orig=num(/class="discount_original_price">([^<]*)</.exec(a)?.[1]),sale=num(/class="discount_final_price[^"]*">([^<]*)</.exec(a)?.[1]);
  return pct&&orig&&sale?[{id:Number(id),name:text(name),price:[orig,sale,pct]}]:[]});
 
 // 소개 글에 적힌 최대 인원. 확실한 표현만 믿고, 없으면 null.
