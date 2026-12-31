@@ -4,13 +4,14 @@
 //   3. 태그나 할인 끝나는 시각이 없는 게임의 정보를 채운다
 //   4. 새 멀티플레이 게임을 어제 멈춘 곳부터 이어서 모은다
 // 스팀이 막거나 응답하지 않으면 거기서 멈추고, 받은 데까지만 저장한다. 가격을 하나도 못 받으면 파일을 건드리지 않는다.
-// 실행: npm run collect        하루에 채울 게임 수: COLLECT_LIMIT=200 npm run collect
+// 실행: npm run collect        하루에 정보를 채울 게임 수: COLLECT_LIMIT=200, 그중 새 게임: COLLECT_NEW=30
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { estimateMaxPlayers, multiplayerOf, ogImage, pageSaleEnd, pageTags, plain, priceFrom, searchAppIds, shorten } from './steam.mjs';
 
 const STORE = 'https://store.steampowered.com';
 const CDN = 'https://cdn.cloudflare.steamstatic.com/steam/apps/';
 const LIMIT = Number(process.env.COLLECT_LIMIT ?? 200);
+const NEW_LIMIT = Number(process.env.COLLECT_NEW ?? 30); // 인원을 확인하는 속도보다 빨리 늘지 않게 한다
 const PAUSE = 1600; // 스팀 상점은 5분에 200번쯤까지 받아준다
 const REFRESH_DAYS = 30;
 const FOUR_LOCAL = 4840; // 스팀 태그 "4인 로컬 플레이"
@@ -238,11 +239,13 @@ async function main() {
       if (problem) console.warn(`${game.name}: ${problem}`);
     }
     if (left > 0) {
-      await findNewIds(state, known, left);
-      while (left > 0 && state.pending.length) {
+      await findNewIds(state, known, Math.min(left, NEW_LIMIT));
+      let added = 0;
+      while (left > 0 && added < NEW_LIMIT && state.pending.length) {
         const id = state.pending[0];
         const problem = await fill(id);
         if (problem) state.skipped[id] = problem;
+        else added += 1;
         state.pending.shift();
       }
     }
