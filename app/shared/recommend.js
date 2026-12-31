@@ -1,17 +1,25 @@
 // 추천 계산 (design.md 4절). 브라우저와 Lambda가 같은 코드를 쓴다.
 // 화면이나 저장소에 기대지 않는 순수 함수만 둔다.
 
+import { MOD_FROM } from './mods.js';
+
 export const MIN_PEOPLE = 2;
 export const MAX_PEOPLE = 20;
 export const PAGE_SIZE = 5;
 const DAY = 24 * 60 * 60 * 1000;
 const SALE_MAX_AGE = 7 * DAY;
 
-/** 이 인원이 함께 할 수 있는가. 최대 인원을 모르면(null) 빼지 않는다. */
+/** 이 인원이 하려면 모드를 깔아야 하는가 */
+export const needsMod = (game, people) => people >= (MOD_FROM[game.id] ?? Infinity);
+
+/** 최대 인원을 사람이 확인하지 않았는가. 소개 글에서 찾은 인원(estimated)도 확인 안 된 것으로 본다. */
+export const playersUnconfirmed = (game) => game.maxPlayers == null || game.playersSource === 'estimated';
+
+/** 이 인원에게 보여줄 게임인가. 모드로 되는 게임과 최대 인원을 확인 못 한 게임은 빼지 않고 카드에 알린다. */
 export function fitsPeople(game, people) {
   if (game.splitModes?.includes(people)) return true;
   if (people < (game.minPlayers ?? 1)) return false;
-  return game.maxPlayers == null || people <= game.maxPlayers;
+  return playersUnconfirmed(game) || needsMod(game, people) || people <= game.maxPlayers;
 }
 
 /**
