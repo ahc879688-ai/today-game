@@ -4,8 +4,8 @@ export const day = (date) => {
   return `${month}월 ${dayOfMonth}일`;
 };
 export function playersText(game) {
-  if (game.maxPlayers == null) return '최대 인원은 스팀에서 확인해 주세요';
-  if (game.playersSource === 'estimated') return `소개 글에는 최대 ${game.maxPlayers}명`;
+  if (game.maxPlayers == null) return '정확한 멀티플레이 인원을 확인할 수 없어요';
+  if (game.playersSource === 'estimated') return `스팀에는 최대 ${game.maxPlayers}명`;
   if (game.splitModes?.length) return `${game.maxPlayers}명까지, ${game.splitModes.join('·')}명은 내전`;
   if (game.maxPlayers >= 64) return game.playersNote ?? '인원 넉넉';
   const range = game.minPlayers > 1 ? `${game.minPlayers}~${game.maxPlayers}명` : `최대 ${game.maxPlayers}명`;

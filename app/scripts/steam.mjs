@@ -40,8 +40,14 @@ export function pageSaleEnd(html) {
   return new Date(Date.UTC(Number(day[1]), Number(day[2]) - 1, Number(day[3]), 17)).toISOString();
 }
 
-/** 소개 글에서 찾은 최대 인원. 확실한 표현만 믿고, 없으면 null */
-export function estimateMaxPlayers(text) {
+const WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, ten: 10, twelve: 12, sixteen: 16 };
+
+/** 소개 글(한국어나 영어)에서 찾은 최대 인원. 확실한 표현만 믿고, 없으면 null */
+export function estimateMaxPlayers(original) {
+  const text = original
+    .replace(/\b(two|three|four|five|six|seven|eight|ten|twelve|sixteen)\b/gi, (word) => WORDS[word.toLowerCase()])
+    // "3 other players", "with up to 3 friends"는 나까지 4명
+    .replace(/(\d{1,2})\s+other\s+(players?|friends?)|\bwith\s+(?:up\s+to\s+)?(\d{1,2})\s+friends/gi, (_, a, _who, b) => `up to ${Number(a ?? b) + 1} players`);
   const patterns = [
     /(?:최대|up to)\s*(\d{1,2})\s*(?:명|인|players?|friends)/gi,
     /\d{1,2}\s*[~\-–]\s*(\d{1,2})\s*(?:명|인용|인\b|players?)/gi,
