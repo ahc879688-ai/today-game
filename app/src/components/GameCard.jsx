@@ -1,4 +1,4 @@
-import { priceNow } from '../../shared/recommend.js';
+import { needsMod, playersUnconfirmed, priceNow } from '../../shared/recommend.js';
 import { day, playersText, won } from '../format.js';
 import GameImage from './GameImage.jsx';
 
@@ -26,8 +26,8 @@ export default function GameCard({ row, people, friendName, owns, onOwn, picked,
         <div className="tags">
           <PriceTag game={game} now={now} />
           {row.have > 0 && <span className="tag ok">보유 {row.have}/{people}</span>}
-          {game.maxPlayers == null && <span className="tag warn">최대 인원을 몰라요</span>}
-          {game.playersSource === 'estimated' && <span className="tag warn">인원 자동 추정</span>}
+          {needsMod(game, people) && <span className="tag warn">{people}명은 모드 필요</span>}
+          {playersUnconfirmed(game) && <span className="tag warn">인원 확인 안 됨</span>}
         </div>
         <h3>{game.name}</h3>
         <div className="meta">{[game.genre, playersText(game)].filter(Boolean).join(' · ')}</div>

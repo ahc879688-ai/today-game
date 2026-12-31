@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fitsPeople, matchTaste, pageOf, popularTags, priceNow, recommend } from '../shared/recommend.js';
+import { fitsPeople, matchTaste, needsMod, pageOf, playersUnconfirmed, popularTags, priceNow, recommend } from '../shared/recommend.js';
 
 const [공포, 협동, 코미디, PvP, 생존] = [1, 2, 3, 4, 5];
 const game = (id, over = {}) => ({ id, name: id, minPlayers: 1, maxPlayers: 8, tags: [], free: false, ...over });
@@ -26,6 +26,15 @@ test('인원: 범위, 정해진 인원, 모르는 인원', () => {
   assert.deepEqual([5, 6, 9, 10, 11].map((p) => fitsPeople(lol, p)), [true, false, false, true, false]);
   assert.equal(fitsPeople(game('x', { maxPlayers: null }), 20), true);
   assert.equal(fitsPeople(game('x', { minPlayers: 4 }), 3), false);
+});
+
+test('인원: 모드로 되는 게임과 확인 안 된 게임은 빼지 않는다', () => {
+  const lethal = game('1966720', { maxPlayers: 4, playersSource: 'checked' });
+  assert.deepEqual([4, 5, 6].map((p) => [fitsPeople(lethal, p), needsMod(lethal, p)]), [[true, false], [true, true], [true, true]]);
+  assert.equal(playersUnconfirmed(lethal), false);
+  const guess = game('x', { maxPlayers: 4, playersSource: 'estimated' });
+  assert.deepEqual([fitsPeople(guess, 6), playersUnconfirmed(guess)], [true, true]);
+  assert.equal(fitsPeople(game('y', { maxPlayers: 4, playersSource: 'checked' }), 6), false);
 });
 
 test('취향이 같으면 돈이 덜 드는 게임, 그다음 안 본 게임, 최근 게임은 뒤로', () => {
