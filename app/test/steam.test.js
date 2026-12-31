@@ -26,3 +26,10 @@ test('공식 사이트 대표 이미지', () => {
   assert.equal(S.ogImage(`<meta property='og:image' content="//cdn.e.com/a.png">`, 'https://e.com/'), 'https://cdn.e.com/a.png');
   assert.equal(S.ogImage('<title>x</title>', 'https://e.com/'), null);
 });
+
+test('한국어 평가의 수와 긍정 비율을 읽는다', () => {
+  const recent = '<a data-tooltip-html="지난 30일 동안의 사용자 평가 4,441개 중 92%가 긍정적입니다.">';
+  assert.deepEqual(S.pageReview(`${recent}<a data-tooltip-html="사용자의 언어로 작성된 평가 4,592개 중 96%가 긍정적입니다.">`), { count: 4592, percent: 96 });
+  assert.deepEqual(S.pageReview('이 게임에 대한 사용자 평가 17개 중 52%가 긍정적입니다.'), { count: 17, percent: 52 });
+  assert.equal(S.pageReview(recent), null);
+});
