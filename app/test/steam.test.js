@@ -13,7 +13,7 @@ test('할인 끝나는 시각', () => {
   assert.equal(S.pageSaleEnd(''), null);
 });
 test('소개 글에서 최대 인원', () => {
-  const cases = { '최대 6명의 친구와': 6, '1~4명이 함께': 4, '4인 협동 게임': 4, 'online co-op for up to 8 players': 8, '4-player co-op': 4, '100명 이상이 만든': null, '': null };
+  const cases = { '최대 6명의 친구와': 6, '1~4명이 함께': 4, '4인 협동 게임': 4, 'online co-op for up to 8 players': 8, '4-player co-op': 4, 'co-op for up to four players': 4, 'co-op with two other friends': 3, 'solo or with up to three friends': 4, '64 players clash': null, '100명 이상이 만든': null, '': null };
   for (const [text, max] of Object.entries(cases)) assert.equal(S.estimateMaxPlayers(text), max, text);
 });
 test('가격', () => {

@@ -9,6 +9,7 @@
 | `scripts/` | 스팀에서 게임, 태그, 가격을 모으는 프로그램 |
 | `public/games.json`, `tags.json` | 수집 결과. 매일 GitHub Actions(`update-games.yml`)가 고친다 |
 | `data/tag-config.json` | 빼는 소프트웨어용 태그와 성인용 태그 번호 |
+| `data/players.json` | 인터넷에서 검색해 확인한 최대 인원과 그 출처. 수집 프로그램이 `games.json`에 넣는다 |
 
 ```bash
 npm install        # 처음 한 번

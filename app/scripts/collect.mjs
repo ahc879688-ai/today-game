@@ -13,6 +13,7 @@ const CDN = 'https://cdn.cloudflare.steamstatic.com/steam/apps/';
 const LIMIT = Number(process.env.COLLECT_LIMIT ?? 200);
 const PAUSE = 1600; // 스팀 상점은 5분에 200번쯤까지 받아준다
 const REFRESH_DAYS = 30;
+const FOUR_LOCAL = 4840; // 스팀 태그 "4인 로컬 플레이"
 const file = (path) => new URL(`../${path}`, import.meta.url);
 const GAMES = file('public/games.json');
 const TAGS = file('public/tags.json');
@@ -109,11 +110,19 @@ async function fetchGame(id, config, checked) {
   const tags = pageTags(html);
   if (!tags) return '태그를 못 읽음';
   const price = data.is_free ? null : priceFrom(data.price_overview);
+  const intro = (d) => plain(`${d.short_description} ${d.about_the_game}`);
+  let max = estimateMaxPlayers(intro(data));
+  if (!max && !checked) {
+    // 한국어 소개 글에 인원이 없으면 영어 소개 글에서 한 번 더 찾는다
+    const [english] = await Promise.all([get(`${STORE}/api/appdetails?appids=${id}&cc=kr&l=english`), wait(PAUSE)]);
+    if (english?.[id]?.data) max = estimateMaxPlayers(intro(english[id].data));
+    max ??= tags.includes(FOUR_LOCAL) ? 4 : null;
+  }
   if (price?.sale) price.saleEnd = pageSaleEnd(html);
   return {
     name: plain(data.name),
     desc: shorten(plain(data.short_description), 120),
-    max: estimateMaxPlayers(plain(`${data.short_description} ${data.about_the_game}`)),
+    max,
     multiplayer,
     tags: tags.filter((t) => !config.software.includes(t)),
     adult: tags.some((t) => config.adult.includes(t)) || Number.parseInt(data.required_age, 10) >= 18,
@@ -142,6 +151,18 @@ function merge(game, info) {
   }
   if (info.image) game.image = info.image;
   return game;
+}
+
+/** 인터넷에서 검색해 확인한 인원(data/players.json)을 넣는다. 스팀에는 최대 인원 칸이 없다. */
+function applyPlayers(games, players) {
+  for (const game of games) {
+    const found = players[game.id];
+    if (!found || game.playersSource === 'checked') continue;
+    game.maxPlayers = found.max;
+    game.playersSource = 'searched';
+    if (found.split) game.splitModes = found.split;
+    if (found.note) game.playersNote = found.note;
+  }
 }
 
 const newGame = (id) => ({ id, minPlayers: 1, maxPlayers: null, playersSource: 'unknown', imageAlt: `${CDN}${id}/header.jpg`, url: `${STORE}/app/${id}` });
@@ -230,6 +251,7 @@ async function main() {
     console.warn('스팀이 응답하지 않아서 여기까지만 저장해요:', error.message);
   }
 
+  applyPlayers(games, await readJson(file('data/players.json'), {}));
   await writeJson(GAMES, `{"updatedAt":"${today}","games":[\n${games.map((g) => JSON.stringify(g)).join(',\n')}\n]}\n`);
   await writeJson(STATE, `${JSON.stringify(state)}\n`);
   console.log(`${today} 게임 ${games.length}개 저장`);
