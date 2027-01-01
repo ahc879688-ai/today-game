@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "games": [
   {
    "id": 4435490,
@@ -57,21 +57,9 @@
     2470,
     25
    ],
-   "desc": "마이크를 잡고 인터넷 속 영상들을 재더빙해 보세요. Dub Night Live는 짧은 클립의 기존 음성을 음소거하고 여러분과 최대 8명의 친구들에게 배역을 맡깁니",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5099290/3e685d2a2a8486df03dd001edf581a792597ff5a/header.jpg?t=1798579956",
+   "desc": "마이크를 잡고 인터넷 속 영상들을 재더빙해 보세요. Dub Night Live는 짧은 클립의 기존 음성을 음소거하고 1-8명의 플레이어에게 배역을 맡깁니다. 모두",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5099290/3e685d2a2a8486df03dd001edf581a792597ff5a/header.jpg?t=1798771291",
    "max": 16
-  },
-  {
-   "id": 4595270,
-   "name": "택티컬 커맨더스 R",
-   "price": [
-    22500,
-    20250,
-    10
-   ],
-   "desc": "2005년 서비스를 종료했던 추억의 전략 게임 택티컬 커맨더스가 택티컬 커맨더스 R로 돌아왔습니다. 대규모 실시간 전략 전투와 전장의 긴장감을 다시 경험해보십시오",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4595270/4b1b1fda74f43b02bddae9bb87aba3fbadb93ac0/header.jpg?t=1798694649",
-   "max": null
   },
   {
    "id": 4080220,
@@ -83,6 +71,18 @@
    ],
    "desc": "EA SPORTS FC™ 27의 The World’s Game에 오신 것을 환영합니다. The Grounds에 입장해 스트리트와 스타디움이 만나는 축구 플레이그라",
    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1797596813",
+   "max": null
+  },
+  {
+   "id": 1426210,
+   "name": "It Takes Two",
+   "price": [
+    44000,
+    8800,
+    80
+   ],
+   "desc": "It Takes Two에서 생애 가장 정신없는 여정을 시작하세요. 친구가 무료로 참가할 수 있게 친구 패스*로 초대하고, 함께 힘을 합쳐서 수많은 유쾌하고 획기적",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header_koreana.jpg?t=1796999535",
    "max": null
   },
   {
@@ -110,6 +110,18 @@
    "max": null
   },
   {
+   "id": 2001120,
+   "name": "Split Fiction",
+   "price": [
+    56000,
+    33600,
+    40
+   ],
+   "desc": "경계를 넘나드는 협동 어드벤처 Split Fiction에서 다양한 세계를 경험하며 놀라운 순간을 만끽하세요.",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/header.jpg?t=1763484567",
+   "max": null
+  },
+  {
    "id": 4356430,
    "name": "NBA 2K27",
    "price": [
@@ -122,27 +134,15 @@
    "max": null
   },
   {
-   "id": 1426210,
-   "name": "It Takes Two",
+   "id": 4595270,
+   "name": "택티컬 커맨더스 R",
    "price": [
-    44000,
-    8800,
-    80
+    22500,
+    20250,
+    10
    ],
-   "desc": "It Takes Two에서 생애 가장 정신없는 여정을 시작하세요. 친구가 무료로 참가할 수 있게 친구 패스*로 초대하고, 함께 힘을 합쳐서 수많은 유쾌하고 획기적",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header_koreana.jpg?t=1796999535",
-   "max": null
-  },
-  {
-   "id": 2001120,
-   "name": "Split Fiction",
-   "price": [
-    56000,
-    33600,
-    40
-   ],
-   "desc": "경계를 넘나드는 협동 어드벤처 Split Fiction에서 다양한 세계를 경험하며 놀라운 순간을 만끽하세요.",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/header.jpg?t=1763484567",
+   "desc": "2005년 서비스를 종료했던 추억의 전략 게임 택티컬 커맨더스가 택티컬 커맨더스 R로 돌아왔습니다. 대규모 실시간 전략 전투와 전장의 긴장감을 다시 경험해보십시오",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4595270/4b1b1fda74f43b02bddae9bb87aba3fbadb93ac0/header.jpg?t=1798694649",
    "max": null
   },
   {
@@ -158,42 +158,6 @@
    "max": null
   },
   {
-   "id": 2622380,
-   "name": "ELDEN RING 밤의 통치자",
-   "price": [
-    49800,
-    34860,
-    30
-   ],
-   "desc": "『ELDEN RING 밤의 통치자』는 ELDEN RING 세계관을 이용해 게임의 핵심 디자인을 재구축하여 플레이어에게 새로운 게임 체험을 전달하고자 하는 신작 어",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2622380/header.jpg?t=1791488960",
-   "max": null
-  },
-  {
-   "id": 2215430,
-   "name": "Ghost of Tsushima 디렉터스 컷",
-   "price": [
-    62800,
-    31400,
-    50
-   ],
-   "desc": "폭풍이 몰려옵니다. PC에서 완전한 Ghost of Tsushima 디렉터스 컷의 세계로 모험을 떠나세요. 이 오픈 월드 액션 어드벤처 게임에서 나만의 길을 개척",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg?t=1763409398",
-   "max": null
-  },
-  {
-   "id": 4001890,
-   "name": "낚시 방법",
-   "price": [
-    8400,
-    5210,
-    38
-   ],
-   "desc": "1~4인용 물리 기반 낚시 시뮬레이터입니다. 당신은 술을 마시고 보트를 타고 놀다가 갑자기 작은 섬을 들이받았습니다. 집으로 돌아가려면 낚시하는 법을 배워야 하죠",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4001890/45c4ddff4901e32c4b8b643e1b97d0d01898d299/header.jpg?t=1797504747",
-   "max": 4
-  },
-  {
    "id": 4570720,
    "name": "드래곤소드 : 어웨이크닝",
    "price": [
@@ -203,18 +167,6 @@
    ],
    "desc": "언리얼 엔진 5로 구현된 애니메이션 스타일의 오픈월드, ‘오르비스’ 대륙을 탐험하세요! 개성 넘치는 동료들을 영입하고 화려한 상태이상 태그 액션을 펼치며, 60년",
    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4570720/96a897e98f4472e656fbe6681191b3066cab6056/header.jpg?t=1797472374",
-   "max": null
-  },
-  {
-   "id": 2183900,
-   "name": "Warhammer 40,000: Space Marine 2",
-   "price": [
-    69800,
-    16750,
-    76
-   ],
-   "desc": "스페이스 마린의 초인적인 기술과 잔혹함을 직접 체현하십시오. 치명적인 능력과 강력한 무기로 끝없이 몰려오는 타이라니드 무리를 말살해야 합니다. 1인 또는 멀티플레",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg?t=1796377677",
    "max": null
   },
   {
@@ -230,51 +182,51 @@
    "max": null
   },
   {
-   "id": 4656000,
-   "name": "BOMBANANA!",
+   "id": 4001890,
+   "name": "낚시 방법",
    "price": [
-    8700,
-    5220,
-    40
+    8400,
+    5210,
+    38
    ],
-   "desc": "원숭이 친구들과 함께하는 좌충우돌 신나는 폭탄 해체! 눈가리개, 귀마개, 입마개 원숭이로 구성된 3인 팀으로서 협동하세요. 개개인은 필요한 정보의 일부만 가지고 ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4656000/99c086faba625a8d3bc459bab444087d257ccbe1/header.jpg?t=1797889975",
-   "max": null
-  },
-  {
-   "id": 1371980,
-   "name": "노 레스트 포 더 위키드",
-   "price": [
-    42000,
-    29400,
-    30
-   ],
-   "desc": "수상 경력에 빛나는 Ori and the Blind Forest 및 Ori and the Will of the Wisps의 개발사 Moon Studios가 No ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1371980/331de7e745f43867f0a220339153ac6019822ea4/header.jpg?t=1797529489",
+   "desc": "1~4인용 물리 기반 낚시 시뮬레이터입니다. 당신은 술을 마시고 보트를 타고 놀다가 갑자기 작은 섬을 들이받았습니다. 집으로 돌아가려면 낚시하는 법을 배워야 하죠",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4001890/45c4ddff4901e32c4b8b643e1b97d0d01898d299/header.jpg?t=1797504747",
    "max": 4
   },
   {
-   "id": 2988580,
-   "name": "용과 같이0 맹세의 장소 Director's Cut",
+   "id": 2215430,
+   "name": "Ghost of Tsushima 디렉터스 컷",
    "price": [
-    54800,
-    21920,
-    60
+    62800,
+    31400,
+    50
    ],
-   "desc": "『용과 같이0 맹세의 장소』가 Director's Cut 버전으로 등장! 1988년, 전례 없던 호황기를 누리던 도쿄와 오사카, 두 곳의 거대 환락가를 무대로두 ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2988580/f00efe7eeaf39fe5a09afc003853daa0e251aaaa/header_koreana.jpg?t=1797249668",
+   "desc": "폭풍이 몰려옵니다. PC에서 완전한 Ghost of Tsushima 디렉터스 컷의 세계로 모험을 떠나세요. 이 오픈 월드 액션 어드벤처 게임에서 나만의 길을 개척",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg?t=1763409398",
    "max": null
   },
   {
-   "id": 2344520,
-   "name": "디아블로® IV",
+   "id": 2622380,
+   "name": "ELDEN RING 밤의 통치자",
    "price": [
-    62400,
-    37440,
-    40
+    49800,
+    34860,
+    30
    ],
-   "desc": "궁극의 액션 RPG 모험, 디아블로® IV에서 성역을 위한 전투에 참여하십시오. 높은 평가를 받은 캠페인과 신규 시즌 콘텐츠를 경험하십시오.",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2344520/80f21a42e378b93e8fbb68ee43103be8ab84891b/header.jpg?t=1796148026",
+   "desc": "『ELDEN RING 밤의 통치자』는 ELDEN RING 세계관을 이용해 게임의 핵심 디자인을 재구축하여 플레이어에게 새로운 게임 체험을 전달하고자 하는 신작 어",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2622380/header.jpg?t=1791488960",
+   "max": null
+  },
+  {
+   "id": 2183900,
+   "name": "Warhammer 40,000: Space Marine 2",
+   "price": [
+    69800,
+    16750,
+    76
+   ],
+   "desc": "스페이스 마린의 초인적인 기술과 잔혹함을 직접 체현하십시오. 치명적인 능력과 강력한 무기로 끝없이 몰려오는 타이라니드 무리를 말살해야 합니다. 1인 또는 멀티플레",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg?t=1796377677",
    "max": null
   },
   {
@@ -290,28 +242,28 @@
    "max": 8
   },
   {
-   "id": 1808500,
-   "name": "ARC Raiders",
+   "id": 1371980,
+   "name": "노 레스트 포 더 위키드",
    "price": [
-    60900,
-    30450,
-    50
+    42000,
+    29400,
+    30
    ],
-   "desc": "ARC Raiders는 아크라 불리는 미지의 머신들에게 침공당한 위험천만한 미래 지구를 배경으로 하는 멀티플레이어 구출 어드벤처 게임입니다.",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/04baafaf64a5aa5f46ecda5d71889a4848dc0628/header.jpg?t=1796894673",
-   "max": 3
+   "desc": "수상 경력에 빛나는 Ori and the Blind Forest 및 Ori and the Will of the Wisps의 개발사 Moon Studios가 No ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1371980/331de7e745f43867f0a220339153ac6019822ea4/header.jpg?t=1797529489",
+   "max": 4
   },
   {
-   "id": 5228920,
-   "name": "Brick by Brick: Tidy Up the Small Town!",
+   "id": 4656000,
+   "name": "BOMBANANA!",
    "price": [
     8700,
-    5390,
-    38
+    5220,
+    40
    ],
-   "desc": "Brick By Brick은 혼자 또는 최대 5인 협동으로 즐기는 편안한 정리 게임입니다. 18,490개의 벽돌을 모으고, 분류하고, 놓아 매력적인 마을을 다시 ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5228920/8c57f18ab6a1940b328584fe5556f4c87839e1a0/header.jpg?t=1798298746",
-   "max": 5
+   "desc": "원숭이 친구들과 함께하는 좌충우돌 신나는 폭탄 해체! 눈가리개, 귀마개, 입마개 원숭이로 구성된 3인 팀으로서 협동하세요. 개개인은 필요한 정보의 일부만 가지고 ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4656000/99c086faba625a8d3bc459bab444087d257ccbe1/header.jpg?t=1797889975",
+   "max": null
   },
   {
    "id": 5266240,
@@ -326,87 +278,27 @@
    "max": null
   },
   {
-   "id": 526870,
-   "name": "Satisfactory",
+   "id": 5228920,
+   "name": "Brick by Brick: Tidy Up the Small Town!",
    "price": [
-    42000,
-    29400,
-    30
+    8700,
+    5390,
+    38
    ],
-   "desc": "Satisfactory is a first-person open-world factory building game with a dash of exploration",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/header.jpg?t=1791192059",
-   "max": null
+   "desc": "Brick By Brick은 혼자 또는 최대 5인 협동으로 즐기는 편안한 정리 게임입니다. 18,490개의 벽돌을 모으고, 분류하고, 놓아 매력적인 마을을 다시 ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5228920/8c57f18ab6a1940b328584fe5556f4c87839e1a0/header.jpg?t=1798298746",
+   "max": 5
   },
   {
-   "id": 2436940,
-   "name": "세피리아",
+   "id": 2988580,
+   "name": "용과 같이0 맹세의 장소 Director's Cut",
    "price": [
-    19000,
-    14250,
-    25
+    54800,
+    21920,
+    60
    ],
-   "desc": "《던그리드》 제작진이 만든 탑다운 액션/RPG 로그라이트. 탑 깊은 곳을 탐험하며 아티팩트를 모아 강화하고, 쏟아지는 악마 무리에 맞서 위기에 빠진 토끼마을을 지",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2436940/cb7dc6f4ed2f0012eb557365966be9b69815f7ae/header.jpg?t=1795155791",
-   "max": 4
-  },
-  {
-   "id": 3883570,
-   "name": "인보키어: 마의 주사위",
-   "price": [
-    11900,
-    8920,
-    25
-   ],
-   "desc": "저주받은 보드게임을 소재로 한 협동 생존 호러 게임입니다. 잊혀진 게임판, 그리고 버려진 저택. 최대 5명의 친구와 함께 플레이할 수 있습니다. 주사위를 굴리고,",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3883570/a530e27568455a1679083384b813480fe81fca93/header_koreana.jpg?t=1797429609",
-   "max": 6
-  },
-  {
-   "id": 881020,
-   "name": "Granblue Fantasy: Relink",
-   "price": [
-    49800,
-    24900,
-    50
-   ],
-   "desc": "4인 파티로 연계하며 싸우는 본격 액션 RPG! 독자적인 액션 스타일을 지닌 캐릭터가 다수 등장. 함께 기술을 시전해 나가며 넷이서 집중 공격 하는 '링크 어택'",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/881020/header.jpg?t=1797531405",
-   "max": 4
-  },
-  {
-   "id": 2129530,
-   "name": "REANIMAL",
-   "price": [
-    42000,
-    29400,
-    30
-   ],
-   "desc": "Little Nightmares™ I & II의 제작사가 그 어느 때보다도 더 어둡고 끔찍한 여정으로 여러분을 초대합니다. 이 공포 어드벤처 게임에서는 실종된 친",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2129530/4cdda917a0155258a2e7909d7869f35d8f980f96/header.jpg?t=1797617935",
-   "max": null
-  },
-  {
-   "id": 3008130,
-   "name": "Dying Light: The Beast",
-   "price": [
-    65800,
-    29610,
-    55
-   ],
-   "desc": "당신은 카일 크레인으로, 수년간 실험 대상이었다가 복수를 위해 나섰습니다. 오픈 월드와 생존 호러를 독특하게 조합한 게임을 통해 당신을 반인반수로 만든 사람을 추",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3008130/474a86847984d68aa1485734e450c0a86ada03b3/header.jpg?t=1797517442",
-   "max": 4
-  },
-  {
-   "id": 1282100,
-   "name": "REMNANT II®",
-   "price": [
-    53000,
-    5300,
-    90
-   ],
-   "desc": "Remnant II®는 인류의 생존자들이 무시무시한 세계를 활보하며 전에 없던 치명적인 생명체들과 신에 가까운 보스들에 대항하는 내용을 담은 베스트셀러 게임 Re",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282100/header.jpg?t=1764659459",
+   "desc": "『용과 같이0 맹세의 장소』가 Director's Cut 버전으로 등장! 1988년, 전례 없던 호황기를 누리던 도쿄와 오사카, 두 곳의 거대 환락가를 무대로두 ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2988580/f00efe7eeaf39fe5a09afc003853daa0e251aaaa/header_koreana.jpg?t=1797249668",
    "max": null
   },
   {
@@ -422,99 +314,63 @@
    "max": null
   },
   {
-   "id": 1477590,
-   "name": "EZ2ON REBOOT : R",
+   "id": 2436940,
+   "name": "세피리아",
    "price": [
-    44800,
-    22400,
-    50
+    19000,
+    14250,
+    25
    ],
-   "desc": "모두가 함께 즐기는 리듬 게임, EZ2ON REBOOT : R - 유명 리듬게임 프랜차이즈인 'EZ2ON'의 최신작을 Steam에서 즐길 수 있습니다. 시리즈를 ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1477590/086013aa26296d382101d15acd8ec2208212ab6c/header.jpg?t=1793356000",
-   "max": null
-  },
-  {
-   "id": 1943950,
-   "name": "Escape the Backrooms",
-   "price": [
-    10500,
-    7350,
-    30
-   ],
-   "desc": "이스케이프 더 백룸은 1~4인 협동식 공포 탐험 게임입니다. 엔티티와 다양한 위험을 피하면서 30개 이상의 으스스한 백룸 레벨을 탐험해 보세요. 탈출은 자유지만 ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1943950/f3dac53a5d3e68a4bb67786872b4693260049b26/header.jpg?t=1797512811",
+   "desc": "《던그리드》 제작진이 만든 탑다운 액션/RPG 로그라이트. 탑 깊은 곳을 탐험하며 아티팩트를 모아 강화하고, 쏟아지는 악마 무리에 맞서 위기에 빠진 토끼마을을 지",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2436940/cb7dc6f4ed2f0012eb557365966be9b69815f7ae/header.jpg?t=1795155791",
    "max": 4
   },
   {
-   "id": 3681010,
-   "name": "Nioh 3",
+   "id": 3008130,
+   "name": "Dying Light: The Beast",
    "price": [
-    79800,
-    32720,
-    59
+    65800,
+    29610,
+    55
    ],
-   "desc": "다크 전국 액션 RPG「Nioh」시리즈의 세 번째 작품. 탐색 자유도와 「Nioh」시리즈의 긴장감을 모두 갖춘 오픈 월드의 무대에서 「사무라이」와「닌자」 2개의 ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681010/a21264e9fd476dcb2901c2432b598107d024c5a8/header.jpg?t=1798172696",
-   "max": null
+   "desc": "당신은 카일 크레인으로, 수년간 실험 대상이었다가 복수를 위해 나섰습니다. 오픈 월드와 생존 호러를 독특하게 조합한 게임을 통해 당신을 반인반수로 만든 사람을 추",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3008130/474a86847984d68aa1485734e450c0a86ada03b3/header.jpg?t=1797517442",
+   "max": 4
   },
   {
-   "id": 2000950,
-   "name": "Call of Duty®: Modern Warfare®",
+   "id": 2344520,
+   "name": "디아블로® IV",
    "price": [
-    83900,
-    20970,
-    75
-   ],
-   "desc": "다양한 스펙 옵스 챌린지와 혼합된 멀티플레이어 맵 및 모드가 있는 최고의 온라인 게임에서 열광적인 캠페인을 경험하거나 팀을 구성하십시오.",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2000950/header.jpg?t=1778886798",
-   "max": null
-  },
-  {
-   "id": 1637320,
-   "name": "Dome Keeper 돔 키퍼",
-   "price": [
-    19500,
-    1950,
-    90
-   ],
-   "desc": "이 독특한 로그라이크 액션 채광 게임에서 외계 괴물들의 공세를 막아내세요. 자원을 채굴하고, 유용한 장치를 모으고, 장비를 업그레이드해서 생존 확률을 높이세요. ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637320/18f076c2012fa48a61f84d96acdeb6f6439daa4d/header_koreana.jpg?t=1793963388",
-   "max": null
-  },
-  {
-   "id": 4954910,
-   "name": "Scam With Your Friends",
-   "price": [
-    10500,
-    8400,
-    20
-   ],
-   "desc": "친구들과 사기 콜센터를 운영하세요. 갈수록 황당해지는 수법으로 AI 통화 상대가 평생 모은 돈을 털어 보세요. 일일 할당량을 채우고, 사무실을 난장판으로 만들고,",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4954910/128effac3212fc1b92b4f6cd8891995df0d4b199/header.jpg?t=1796334545",
-   "max": null
-  },
-  {
-   "id": 1284190,
-   "name": "The Planet Crafter",
-   "price": [
-    26900,
-    13450,
-    50
-   ],
-   "desc": "1~10명의 플레이어를 위해 설계된 우주 생존 오픈 월드 테라포밍 크래프팅 게임입니다. 사람이 살 수 없는 혹독한 행성의 생태계를 변화시켜 인류가 거주할 수 있는",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1284190/header.jpg?t=1796740334",
-   "max": 10
-  },
-  {
-   "id": 3274580,
-   "name": "Anno 117: Pax Romana",
-   "price": [
-    69000,
-    41400,
+    62400,
+    37440,
     40
    ],
-   "desc": "도시 건설 장르를 대표하는 프랜차이즈가 가장 야심찬 콘텐츠와 함께 아노 117: 팍스 로마나로 돌아옵니다.",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3274580/003e0401485b98433c7dd46b86258c609578c6c0/header_koreana.jpg?t=1793873126",
+   "desc": "궁극의 액션 RPG 모험, 디아블로® IV에서 성역을 위한 전투에 참여하십시오. 높은 평가를 받은 캠페인과 신규 시즌 콘텐츠를 경험하십시오.",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2344520/80f21a42e378b93e8fbb68ee43103be8ab84891b/header.jpg?t=1796148026",
+   "max": null
+  },
+  {
+   "id": 881020,
+   "name": "Granblue Fantasy: Relink",
+   "price": [
+    49800,
+    24900,
+    50
+   ],
+   "desc": "4인 파티로 연계하며 싸우는 본격 액션 RPG! 독자적인 액션 스타일을 지닌 캐릭터가 다수 등장. 함께 기술을 시전해 나가며 넷이서 집중 공격 하는 '링크 어택'",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/881020/header.jpg?t=1797531405",
+   "max": 4
+  },
+  {
+   "id": 526870,
+   "name": "Satisfactory",
+   "price": [
+    42000,
+    29400,
+    30
+   ],
+   "desc": "Satisfactory is a first-person open-world factory building game with a dash of exploration",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/header.jpg?t=1791192059",
    "max": null
   },
   {
@@ -530,15 +386,51 @@
    "max": null
   },
   {
-   "id": 3059520,
-   "name": "F1® 25",
+   "id": 1477590,
+   "name": "EZ2ON REBOOT : R",
    "price": [
-    56000,
-    33600,
-    40
+    44800,
+    22400,
+    50
    ],
-   "desc": "EA SPORTS™ F1® 25: 2026 Season Edition으로 레이싱의 궁극적인 진화와 함께 그리드를 재편하세요. 가장 완벽한 Formula One® ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3059520/76dc8ac45f1bd6dec26e04434ca1c8814e7bb330/header.jpg?t=1786646076",
+   "desc": "모두가 함께 즐기는 리듬 게임, EZ2ON REBOOT : R - 유명 리듬게임 프랜차이즈인 'EZ2ON'의 최신작을 Steam에서 즐길 수 있습니다. 시리즈를 ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1477590/086013aa26296d382101d15acd8ec2208212ab6c/header.jpg?t=1793356000",
+   "max": null
+  },
+  {
+   "id": 3883570,
+   "name": "인보키어: 마의 주사위",
+   "price": [
+    11900,
+    8920,
+    25
+   ],
+   "desc": "저주받은 보드게임을 소재로 한 협동 생존 호러 게임입니다. 잊혀진 게임판, 그리고 버려진 저택. 최대 5명의 친구와 함께 플레이할 수 있습니다. 주사위를 굴리고,",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3883570/a530e27568455a1679083384b813480fe81fca93/header_koreana.jpg?t=1797429609",
+   "max": 6
+  },
+  {
+   "id": 1284190,
+   "name": "The Planet Crafter",
+   "price": [
+    26900,
+    13450,
+    50
+   ],
+   "desc": "1~10명의 플레이어를 위해 설계된 우주 생존 오픈 월드 테라포밍 크래프팅 게임입니다. 사람이 살 수 없는 혹독한 행성의 생태계를 변화시켜 인류가 거주할 수 있는",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1284190/header.jpg?t=1796740334",
+   "max": 10
+  },
+  {
+   "id": 1282100,
+   "name": "REMNANT II®",
+   "price": [
+    53000,
+    5300,
+    90
+   ],
+   "desc": "Remnant II®는 인류의 생존자들이 무시무시한 세계를 활보하며 전에 없던 치명적인 생명체들과 신에 가까운 보스들에 대항하는 내용을 담은 베스트셀러 게임 Re",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282100/header.jpg?t=1764659459",
    "max": null
   },
   {
@@ -554,39 +446,39 @@
    "max": 8
   },
   {
-   "id": 2141730,
-   "name": "Backrooms: Escape Together",
+   "id": 2129530,
+   "name": "REANIMAL",
    "price": [
-    11000,
-    7700,
+    42000,
+    29400,
     30
    ],
-   "desc": "1~6인용 사실적인 비주얼의 협동 호러. 절차적으로 생성되는 11개 레벨을 헤쳐나가며, 가진 것을 활용해 Backrooms 깊숙이 생존하세요.",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141730/header.jpg?t=1780282746",
-   "max": 6
+   "desc": "Little Nightmares™ I & II의 제작사가 그 어느 때보다도 더 어둡고 끔찍한 여정으로 여러분을 초대합니다. 이 공포 어드벤처 게임에서는 실종된 친",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2129530/4cdda917a0155258a2e7909d7869f35d8f980f96/header.jpg?t=1797617935",
+   "max": null
   },
   {
-   "id": 4108000,
-   "name": "Machine Party",
+   "id": 1943950,
+   "name": "Escape the Backrooms",
    "price": [
-    8800,
-    6600,
-    25
+    10500,
+    7350,
+    30
    ],
-   "desc": "Machine Party is a collection of violent party games where failure is lethal. Gather your ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4108000/00ae7d0e0fd0ad72635bddb1dd80ee68cc94eed5/header.jpg?t=1795691132",
+   "desc": "이스케이프 더 백룸은 1~4인 협동식 공포 탐험 게임입니다. 엔티티와 다양한 위험을 피하면서 30개 이상의 으스스한 백룸 레벨을 탐험해 보세요. 탈출은 자유지만 ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1943950/f3dac53a5d3e68a4bb67786872b4693260049b26/header.jpg?t=1797512811",
    "max": 4
   },
   {
-   "id": 3595270,
-   "name": "콜 오브 듀티®: 모던 워페어 III 2023",
+   "id": 1222700,
+   "name": "A Way Out",
    "price": [
-    84500,
-    33800,
-    60
+    33000,
+    3300,
+    90
    ],
-   "desc": "기록을 경신한 콜 오브 듀티®: 모던 워페어 II 2022의 속편에서 프라이스 대위와 태스크 포스 141은 궁극의 위협에 맞서 싸웁니다.",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595270/7d0f21912a075c33bbb5ea558100e187ceb234ac/header.jpg?t=1778886604",
+   "desc": "협력 어드벤처 게임 A Way Out. 두 명의 수감자 중 한 명이 되어 감옥에서 대담한 탈출을 시도해 보세요.",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222700/header.jpg?t=1777323433",
    "max": null
   },
   {
@@ -602,6 +494,66 @@
    "max": null
   },
   {
+   "id": 3681010,
+   "name": "Nioh 3",
+   "price": [
+    79800,
+    32720,
+    59
+   ],
+   "desc": "다크 전국 액션 RPG「Nioh」시리즈의 세 번째 작품. 탐색 자유도와 「Nioh」시리즈의 긴장감을 모두 갖춘 오픈 월드의 무대에서 「사무라이」와「닌자」 2개의 ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681010/a21264e9fd476dcb2901c2432b598107d024c5a8/header.jpg?t=1798172696",
+   "max": null
+  },
+  {
+   "id": 1637320,
+   "name": "Dome Keeper 돔 키퍼",
+   "price": [
+    19500,
+    1950,
+    90
+   ],
+   "desc": "이 독특한 로그라이크 액션 채광 게임에서 외계 괴물들의 공세를 막아내세요. 자원을 채굴하고, 유용한 장치를 모으고, 장비를 업그레이드해서 생존 확률을 높이세요. ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637320/18f076c2012fa48a61f84d96acdeb6f6439daa4d/header_koreana.jpg?t=1793963388",
+   "max": null
+  },
+  {
+   "id": 3274580,
+   "name": "Anno 117: Pax Romana",
+   "price": [
+    69000,
+    41400,
+    40
+   ],
+   "desc": "도시 건설 장르를 대표하는 프랜차이즈가 가장 야심찬 콘텐츠와 함께 아노 117: 팍스 로마나로 돌아옵니다.",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3274580/003e0401485b98433c7dd46b86258c609578c6c0/header_koreana.jpg?t=1793873126",
+   "max": null
+  },
+  {
+   "id": 1808500,
+   "name": "ARC Raiders",
+   "price": [
+    60900,
+    30450,
+    50
+   ],
+   "desc": "ARC Raiders는 아크라 불리는 미지의 머신들에게 침공당한 위험천만한 미래 지구를 배경으로 하는 멀티플레이어 구출 어드벤처 게임입니다.",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/04baafaf64a5aa5f46ecda5d71889a4848dc0628/header.jpg?t=1796894673",
+   "max": 3
+  },
+  {
+   "id": 2141730,
+   "name": "Backrooms: Escape Together",
+   "price": [
+    11000,
+    7700,
+    30
+   ],
+   "desc": "1~6인용 사실적인 비주얼의 협동 호러. 절차적으로 생성되는 11개 레벨을 헤쳐나가며, 가진 것을 활용해 Backrooms 깊숙이 생존하세요.",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141730/header.jpg?t=1780282746",
+   "max": 6
+  },
+  {
    "id": 916440,
    "name": "Anno 1800",
    "price": [
@@ -614,15 +566,51 @@
    "max": null
   },
   {
-   "id": 2186680,
-   "name": "Warhammer 40,000: Rogue Trader",
+   "id": 1190970,
+   "name": "하우스 플리퍼 2",
    "price": [
-    53000,
-    13250,
+    56500,
+    18190,
+    68
+   ],
+   "desc": "이 편안한 개조 시뮬레이터로 일상의 근심걱정을 날려보세요! 사고, 고치고, 되팔아 지역의 전설이 되어 보세요. 전동 공구를 사용하면 그 어떤 것이든 자유롭게 만들",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1190970/a8c4bf872d073e27e96c2179e19a5cd9971bfd2e/header.jpg?t=1797265140",
+   "max": 4
+  },
+  {
+   "id": 2399420,
+   "name": "Le Mans Ultimate",
+   "price": [
+    55000,
+    30250,
+    45
+   ],
+   "desc": "Step into the world of endurance racing and race on the official game of the FIA World End",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399420/f510badbf573eecdf529ae735a49331f4b9919be/header.jpg?t=1797506507",
+   "max": null
+  },
+  {
+   "id": 1154030,
+   "name": "Titan Quest II",
+   "price": [
+    45000,
+    29700,
+    34
+   ],
+   "desc": "복수의 여신 네메시스가 폭주하여 운명의 실을 망치고 자신에게 반대하는 모든 세력에게 영원한 징벌을 내리고 있습니다. 그리스 신화 기반 액션 RPG, Titan Q",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1154030/69b13a9febee8c648340391d11e61ccea65c4628/header.jpg?t=1798034373",
+   "max": null
+  },
+  {
+   "id": 2000950,
+   "name": "Call of Duty®: Modern Warfare®",
+   "price": [
+    83900,
+    20970,
     75
    ],
-   "desc": "Games Workshop과의 긴밀한 파트너십으로 제작된 Warhammer 40,000: Rogue Trader는 비평가들의 찬사를 얻은 Pathfinder: W",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186680/c7b0bd6f233f6c03fa68eee2fd1108a183329230/header.jpg?t=1796743300",
+   "desc": "다양한 스펙 옵스 챌린지와 혼합된 멀티플레이어 맵 및 모드가 있는 최고의 온라인 게임에서 열광적인 캠페인을 경험하거나 팀을 구성하십시오.",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2000950/header.jpg?t=1778886798",
    "max": null
   },
   {
@@ -638,51 +626,75 @@
    "max": null
   },
   {
-   "id": 3595230,
-   "name": "콜 오브 듀티®: 모던 워페어 II 2022",
+   "id": 2099110,
+   "name": "The Classrooms",
    "price": [
-    87500,
-    26250,
-    70
+    14000,
+    9100,
+    35
    ],
-   "desc": "콜 오브 듀티®: 모던 워페어® II 2022는 플레이어를 전례 없는 글로벌 분쟁 한가운데로 인도합니다.",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/ce4d5e53b36cb9d3c4309d1df72bf8663bbbc7ef/header.jpg?t=1778886532",
+   "desc": "더 클래스룸은 절차적, 공간 제한적, 파운드 푸티지, 서바이벌 호러 게임입니다. 더 클래스룸을 탐험하며 악성 개체에서 무해한 괴생명체까지 다양한 이상 생명체들을 ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2099110/8862668a61deaa273459614ceafe05e4a4e0e059/header.jpg?t=1793380678",
    "max": null
   },
   {
-   "id": 2567870,
-   "name": "Chained Together",
+   "id": 3059520,
+   "name": "F1® 25",
    "price": [
-    5600,
-    4480,
-    20
+    56000,
+    33600,
+    40
    ],
-   "desc": "지옥의 깊은 곳에서 시작하여, 사슬로 묶인 채 친구들과 함께 다양한 세계들을 넘어 올라가세요. 혼자서 또는 협동으로, 정상에 도달해보고 거기에서 여러분을 기다리고",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2567870/9989d3793429ffa481cc3228bb66d65565b9ce2b/header.jpg?t=1797518903",
-   "max": 3
+   "desc": "EA SPORTS™ F1® 25: 2026 Season Edition으로 레이싱의 궁극적인 진화와 함께 그리드를 재편하세요. 가장 완벽한 Formula One® ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3059520/76dc8ac45f1bd6dec26e04434ca1c8814e7bb330/header.jpg?t=1786646076",
+   "max": null
   },
   {
-   "id": 594650,
-   "name": "Hunt: Showdown 1896",
+   "id": 3375990,
+   "name": "PC방 시뮬레이터",
    "price": [
-    36700,
-    14680,
+    16000,
+    12800,
+    20
+   ],
+   "desc": "한국의 PC방을 직접 운영하세요! 손님 응대부터 음식 조리, 매장 관리까지 — PC방 사장님의 모든 것을 경험할 수 있는 경영 시뮬레이션. 작은 가게에서 시작해 ",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3375990/74aa9eda815c238bddf621a4c9959db69a29f9b5/header_koreana.jpg?t=1797519807",
+   "max": 8
+  },
+  {
+   "id": 4954910,
+   "name": "Scam With Your Friends",
+   "price": [
+    10500,
+    8400,
+    20
+   ],
+   "desc": "친구들과 사기 콜센터를 운영하세요. 갈수록 황당해지는 수법으로 AI 통화 상대가 평생 모은 돈을 털어 보세요. 일일 할당량을 채우고, 사무실을 난장판으로 만들고,",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4954910/128effac3212fc1b92b4f6cd8891995df0d4b199/header.jpg?t=1796334545",
+   "max": null
+  },
+  {
+   "id": 2993780,
+   "name": "FANTASY LIFE i: 빙글빙글 용과 시간을 훔치는 소녀",
+   "price": [
+    64800,
+    38880,
+    40
+   ],
+   "desc": "14개의 고유 직업을 자유롭게 넘나들며 근심 걱정 없는 판타지 세계의 '라이프'를 누릴 수 있는, 슬로우 라이프 RPG로 초대합니다. 낚시하고 요리하며 섬을 원하",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2993780/header_koreana.jpg?t=1749900924",
+   "max": 4
+  },
+  {
+   "id": 3595270,
+   "name": "콜 오브 듀티®: 모던 워페어 III 2023",
+   "price": [
+    84500,
+    33800,
     60
    ],
-   "desc": "Hunt: Showdown 1896은 탈출 슈팅 장르의 새로운 시대를 여는 중독적이고 가차없는 게임입니다. 역사에서 잊혀진 타락한 벽지에서 혼자 또는 친구들과 함",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/594650/d5d1e845fe58a0cd8f9add1b8a8063c8bf38f176/header_alt_assets_31.jpg?t=1797515530",
-   "max": null
-  },
-  {
-   "id": 4312190,
-   "name": "CRACK",
-   "price": [
-    7990,
-    6390,
-    20
-   ],
-   "desc": "이 연구소에 왜 거대한 달걀이 있는 걸까요? 당신이 할 일은 간단합니다. 그냥 깨뜨리세요. 이유는 묻지 마세요. CRACK은 정체불명의 거대한 달걀 속에 무엇이 ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4312190/9dfa7d4efdcc88aa5663a31f02633391eb5ef843/header.jpg?t=1796670316",
+   "desc": "기록을 경신한 콜 오브 듀티®: 모던 워페어 II 2022의 속편에서 프라이스 대위와 태스크 포스 141은 궁극의 위협에 맞서 싸웁니다.",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595270/7d0f21912a075c33bbb5ea558100e187ceb234ac/header.jpg?t=1778886604",
    "max": null
   },
   {
@@ -698,28 +710,16 @@
    "max": 8
   },
   {
-   "id": 2099110,
-   "name": "The Classrooms",
+   "id": 2567870,
+   "name": "Chained Together",
    "price": [
-    14000,
-    9100,
-    35
+    5600,
+    4480,
+    20
    ],
-   "desc": "더 클래스룸은 절차적, 공간 제한적, 파운드 푸티지, 서바이벌 호러 게임입니다. 더 클래스룸을 탐험하며 악성 개체에서 무해한 괴생명체까지 다양한 이상 생명체들을 ",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2099110/8862668a61deaa273459614ceafe05e4a4e0e059/header.jpg?t=1793380678",
-   "max": null
-  },
-  {
-   "id": 673750,
-   "name": "Super Bunny Man",
-   "price": [
-    15250,
-    7620,
-    50
-   ],
-   "desc": "토끼 코스튬을 입은 사람이 나오는 물리 엔진 기반 협동 플랫폼 게임! 친구 한 명 혹은 세 명(로컬 혹은 온라인)과 협력해 레벨을 깨고, 숨겨진 당근을 찾고, 시",
-   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/673750/header.jpg?t=1764709681",
-   "max": 4
+   "desc": "지옥의 깊은 곳에서 시작하여, 사슬로 묶인 채 친구들과 함께 다양한 세계들을 넘어 올라가세요. 혼자서 또는 협동으로, 정상에 도달해보고 거기에서 여러분을 기다리고",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2567870/9989d3793429ffa481cc3228bb66d65565b9ce2b/header.jpg?t=1797518903",
+   "max": 3
   }
  ]
 }
